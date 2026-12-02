@@ -1,0 +1,73 @@
+.houses { padding-top: 1rem; }
+
+.house {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.3rem, 2.9vw, 3.75rem);
+  align-items: start;
+  position: relative;
+}
+
+.house + .house {
+  margin-top: clamp(3.9rem, 9vw, 9rem);
+  padding-top: clamp(2.6rem, 5vw, 5.4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.heading h3 {
+  font-size: clamp(2.7rem, 6.3vw, 6.25rem);
+  line-height: .88;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.heading p {
+  max-width: 31ch;
+  margin-top: .9rem;
+  color: #604435;
+  line-height: 1.58;
+}
+
+.frame {
+  aspect-ratio: var(--ratio, 1.65);
+  background: #543625;
+}
+.frame img { object-position: var(--image-focus, center); }
+
+.figure figcaption {
+  border-bottom: 1px solid var(--rule);
+  padding-block: .65rem;
+  color: #604435;
+  font-size: .83rem;
+}
+
+.interiorLeft .heading { grid-column: 10 / -1; grid-row: 1; align-self: start; margin-top: 12%; }
+.interiorLeft .interior { grid-column: 1 / 10; grid-row: 1; margin-left: calc(-.46 * var(--side)); }
+.interiorLeft .facade { grid-column: 8 / -1; grid-row: 2; margin-top: -19%; position: relative; --ratio: 1.13; --image-focus: 45% center; }
+.interiorLeft .detail { grid-column: 2 / 7; grid-row: 2; margin-top: 5%; --ratio: 1.48; }
+
+.interiorRight .heading { grid-column: 1 / 5; grid-row: 1; align-self: end; padding-block: .75rem; }
+.interiorRight .interior { grid-column: 5 / -1; grid-row: 1 / 3; margin-right: calc(-.42 * var(--side)); align-self: center; --ratio: 1.43; }
+.interiorRight :is(.facade, .detail) { grid-column: 2 / 5; grid-row: 2; margin-right: -14%; position: relative; --ratio: .83; }
+
+@media (max-width: 760px) {
+  .house { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .heading p { margin-top: .65rem; }
+  .interiorLeft .heading, .interiorRight .heading { grid-column: 1 / -1; grid-row: 1; margin: 0; padding: 0; }
+  .interiorLeft .interior, .interiorRight .interior { grid-column: 1 / -1; grid-row: 2; --ratio: 1.33; }
+  .interiorLeft .facade, .interiorRight :is(.facade, .detail) { grid-column: 2 / -1; grid-row: 3; margin: 0; --ratio: 1.12; }
+  .interiorLeft .detail { grid-column: 1 / 6; grid-row: 4; margin: 0; }
+  .interiorRight :is(.facade, .detail) { grid-column: 1 / 6; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .figure { view-timeline: --house-photo block; }
+    .frame {
+      animation: reveal-house linear both;
+      animation-timeline: --house-photo;
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes reveal-house { from { clip-path: inset(9% 0 0); } to { clip-path: inset(0); } }
+  }
+}

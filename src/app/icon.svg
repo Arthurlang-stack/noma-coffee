@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#201710"/>
+  <g fill="none" stroke="#f3e9d8" stroke-width="1.5">
+    <path id="bean" d="M32 30C21 27 21 15 32 9c11 6 11 18 0 21zm0 0c-4-7 4-11 0-19"/>
+    <use href="#bean" transform="rotate(90 32 32)"/>
+    <use href="#bean" transform="rotate(180 32 32)"/>
+    <use href="#bean" transform="rotate(270 32 32)"/>
+  </g>
+</svg>
